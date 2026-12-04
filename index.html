@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airway Clinic — Cult UI sample</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e4e9f0;--ink:#3a4256;--mut:#8a93a8;--teal:#0d9488;--blue:#3b82f6;--lt:#ffffff;--dk:#c3c9d6}
+*{margin:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;position:relative}
+h1,h2,h3,.sora{font-family:'Sora',sans-serif}
+/* paper grain texture overlay */
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.4;filter:url(#grain)}
+.content{position:relative;z-index:1}.wrap{max-width:1080px;margin:0 auto;padding:0 24px}a{text-decoration:none;color:inherit}
+nav{display:flex;align-items:center;justify-content:space-between;padding:24px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;font-family:'Sora'}
+.brand .g{width:38px;height:38px;border-radius:12px;background:var(--bg);box-shadow:-4px -4px 8px var(--lt),4px 4px 8px var(--dk);display:grid;place-items:center;color:var(--teal);font-weight:800}
+.links{display:flex;gap:26px;font-size:14px;color:var(--mut);font-weight:500}.links a:hover{color:var(--teal)}
+/* neumorph button */
+.nbtn{background:var(--bg);color:var(--teal);font-weight:700;font-size:14px;padding:13px 28px;border-radius:14px;border:none;cursor:pointer;box-shadow:-5px -5px 10px var(--lt),5px 5px 10px var(--dk);transition:.15s;font-family:'Inter'}
+.nbtn:hover{color:var(--blue)}
+.nbtn:active{box-shadow:inset -3px -3px 7px var(--lt),inset 3px 3px 7px var(--dk)}
+.nbtn.solid{background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;box-shadow:5px 5px 14px var(--dk),-3px -3px 8px var(--lt)}
+.hero{text-align:center;padding:80px 0 70px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;color:var(--teal);padding:8px 20px;border-radius:999px;box-shadow:inset -3px -3px 6px var(--lt),inset 3px 3px 6px var(--dk);margin-bottom:30px}
+h1{font-size:clamp(38px,6vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1.06}
+h1 .grad{background:linear-gradient(120deg,var(--teal),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:24px auto 0;color:var(--mut);font-size:18px;max-width:540px;line-height:1.6}
+.actions{margin-top:36px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+/* counting stats */
+.stats{margin-top:60px;display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
+.stat{background:var(--bg);border-radius:18px;padding:24px 34px;box-shadow:-6px -6px 12px var(--lt),6px 6px 12px var(--dk)}
+.stat .n{font-size:34px;font-weight:800;font-family:'Sora';color:var(--teal)}.stat .l{font-size:13px;color:var(--mut);margin-top:4px}
+section{padding:80px 0}
+.head{text-align:center;max-width:580px;margin:0 auto 54px}
+.head .k{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+.head h2{font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.02em}.head p{margin-top:14px;color:var(--mut)}
+/* texture cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+.tcard{background:var(--bg);border-radius:22px;padding:34px;box-shadow:-8px -8px 16px var(--lt),8px 8px 16px var(--dk);transition:.25s}
+.tcard:hover{box-shadow:-10px -10px 20px var(--lt),10px 10px 20px var(--dk);transform:translateY(-3px)}
+.tcard .ic{width:54px;height:54px;border-radius:16px;background:var(--bg);box-shadow:inset -3px -3px 6px var(--lt),inset 3px 3px 6px var(--dk);display:grid;place-items:center;font-size:23px;margin-bottom:22px}
+.tcard h3{font-size:19px;font-weight:600;margin-bottom:10px}.tcard p{color:var(--mut);font-size:14px;line-height:1.6}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;max-width:820px;margin:0 auto}
+.pc{background:var(--bg);border-radius:22px;padding:32px;display:flex;gap:20px;align-items:center;box-shadow:-8px -8px 16px var(--lt),8px 8px 16px var(--dk)}
+.pc .av{width:66px;height:66px;border-radius:18px;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;font-weight:800;font-size:22px;display:grid;place-items:center;flex-shrink:0;font-family:'Sora';box-shadow:4px 4px 10px var(--dk)}
+.pc h3{font-size:18px;font-weight:600}.pc .r{color:var(--teal);font-size:13px;font-weight:600;margin:4px 0 6px}.pc p{color:var(--mut);font-size:13px;line-height:1.5}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px;max-width:740px;margin:0 auto}
+.tier{background:var(--bg);border-radius:24px;padding:40px;text-align:center;box-shadow:-8px -8px 16px var(--lt),8px 8px 16px var(--dk)}
+.tier.hot{box-shadow:inset -4px -4px 8px var(--lt),inset 4px 4px 8px var(--dk)}
+.tier .nm{font-size:14px;color:var(--mut);font-weight:600}.tier .amt{font-size:46px;font-weight:800;font-family:'Sora';margin:14px 0}.tier .amt small{font-size:18px}
+.tier.hot .amt{background:linear-gradient(120deg,var(--teal),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tier p{font-size:14px;color:var(--mut);line-height:1.5;margin-bottom:24px}
+.final{text-align:center;padding:96px 0}.final h2{font-size:clamp(30px,5vw,48px);font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+.final p{color:var(--mut);max-width:440px;margin:0 auto 32px}
+footer{padding:36px 0;text-align:center;color:var(--mut);font-size:13px}
+footer .t{color:var(--teal)}
+@media(max-width:640px){.links{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer><feComposite operator="over" in2="SourceGraphic"/></filter></svg>
+<div class="content">
+<div class="wrap">
+<nav><div class="brand"><span class="g">A</span> Airway Clinic</div><div class="links"><a href="#care">Care</a><a href="#team">Team</a><a href="#pricing">Pricing</a></div><button class="nbtn solid" onclick="location.href='#contact'">Book consult</button></nav>
+<div class="hero">
+  <div class="eyebrow">Airway dentistry · Sweden</div>
+  <h1>Soft on you.<br><span class="grad">Serious about health.</span></h1>
+  <p>We treat the root causes of poor breathing, sleep and facial development — tactile, calm, whole-body care for children and adults.</p>
+  <div class="actions"><button class="nbtn solid" onclick="location.href='#contact'">Start your assessment</button><button class="nbtn" onclick="location.href='#care'">Explore care</button></div>
+  <div class="stats">
+    <div class="stat"><div class="n" data-to="6">0</div><div class="l">Specialties</div></div>
+    <div class="stat"><div class="n" data-to="5" data-dec="1">0</div><div class="l">Google rating ★</div></div>
+    <div class="stat"><div class="n" data-to="100" data-suf="%">0</div><div class="l">Personalised</div></div>
+  </div>
+</div>
+<section id="care"><div class="head"><div class="k">What we treat</div><h2>Six disciplines, one airway</h2><p>Soft, extruded texture cards — pressable, tactile, calm.</p></div>
+  <div class="grid" id="cards"></div>
+</section>
+<section id="team"><div class="head"><div class="k">Your team</div><h2>Expert, personal care</h2></div>
+  <div class="team">
+    <div class="pc"><div class="av">SH</div><div><h3>Dr. Sia Hakimmaani</h3><div class="r">Lead Clinician</div><p>Airway-focused dentist leading every plan with a whole-body view of health.</p></div></div>
+    <div class="pc"><div class="av">JG</div><div><h3>Jessica Gorlee</h3><div class="r">OMFT Therapist</div><p>Orofacial myofunctional therapist guiding lasting muscle retraining.</p></div></div>
+  </div>
+</section>
+<section id="pricing"><div class="head"><div class="k">Pricing</div><h2>Myofunctional programmes</h2></div>
+  <div class="price">
+    <div class="tier"><div class="nm">Child programme</div><div class="amt">25,000 <small>SEK</small></div><p>Guided therapy for growing patients, with parent support.</p><button class="nbtn" onclick="location.href='#contact'">Choose child</button></div>
+    <div class="tier hot"><div class="nm">Adult programme</div><div class="amt">35,000 <small>SEK</small></div><p>Comprehensive retraining for lasting breathing and sleep gains.</p><button class="nbtn solid" onclick="location.href='#contact'">Choose adult</button></div>
+  </div>
+</section>
+<section class="final" id="contact"><h2>Ready to breathe easier?</h2><p>Begin with a consultation. We'll assess your airway and map a personalised plan.</p><button class="nbtn solid" onclick="location.href='https://airwayclinic.se'">Book at airwayclinic.se</button></section>
+</div>
+<footer>Airway Clinic · <span class="t">airwayclinic.se</span> · Design sample by Cloud Hak · Cult UI (neumorphism)</footer>
+</div>
+<script>
+const care=[['🌱','Growth Guidance','Early intervention to guide jaw and facial development in children.'],['👅','Myofunctional Therapy','Retraining breathing, tongue posture and swallow patterns.'],['😴','Airway & Sleep','Optimising breathing and sleep quality for all ages.'],['🦴','ALF Therapy','Advanced lightwire functionals for gentle cranial alignment.'],['⚙️','JFO','Jaw function orthopedics to restore balanced movement.'],['💆','TMJ Care','Relief for jaw joint tension, clicking and pain.']];
+document.getElementById('cards').innerHTML=care.map(([i,t,d])=>`<div class="tcard"><div class="ic">${i}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.to,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'';let s=null;const step=t=>{if(!s)s=t;const p=Math.min((t-s)/1300,1);el.textContent=(to*p).toFixed(dec)+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);io.unobserve(el)}),{threshold:.5});
+document.querySelectorAll('.stat .n').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
